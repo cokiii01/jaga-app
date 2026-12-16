@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F2">
+<title>JAGA – Doctor portal</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jaga-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="portal">
+  <header class="portal-top">
+    <div class="portal-brand"><span class="logo">J</span><div><p class="s15 w6 brand-word">JAGA</p><p class="s12 muted" id="doc-meta">Loading…</p></div></div>
+    <div class="row gap8 wrap"><span class="pill demo-pill">Fictional demo doctor</span><button class="ghost-btn sm" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button><button class="ghost-btn sm" id="refresh" type="button">Refresh</button><button class="ghost-btn sm" id="logout" type="button">Sign out</button></div>
+  </header>
+  <section class="doc-hero">
+    <div class="doc-hero-photo" id="doc-photo"></div>
+    <div class="grow"><p class="eyebrow" id="doc-greet">Clinical workspace</p><h1 class="page-title mt4"><span id="doc-name">Doctor</span></h1><p class="s13 muted mt4" id="doc-sub"></p></div>
+    <div class="doc-hero-side" id="doc-avail"></div>
+  </section>
+  <div class="row between wrap gap12 mt20"><div class="tabs" id="tabs"><button data-t="requests">Requests <span class="count-badge" id="req-count" hidden></span></button><button data-t="queue" class="on">Today &amp; upcoming</button><button data-t="calendar">Calendar</button><button data-t="history">History</button><button data-t="availability">Availability</button></div></div>
+  <div class="metric-grid mt16" id="stats"></div>
+  <div id="body" class="mt16"></div>
+  <p class="s11 muted2 mt20">JAGA supports doctors with shared information; clinical decisions stay with the doctor. AI never prescribes. Prototype for INS510 – not a hospital information system.</p>
+</div>
+<div id="call" class="call" hidden></div>
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card"><div class="row between modal-top"><h2 class="modal-title s16 w6" id="modal-title"></h2><button class="icon-btn sm" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="modal-body"></div></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="js/ui.js"></script>
+<script src="js/call.js"></script>
+<script src="js/doctor.js"></script>
+</body>
+</html>

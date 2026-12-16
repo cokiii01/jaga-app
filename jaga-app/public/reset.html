@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F2">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jaga-theme')||'light'}catch(e){}</script>
+<title>JAGA – Set a new password</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+<main class="auth single">
+  <section class="auth-panel">
+    <div class="auth-inner">
+      <a href="/" class="row gap10 auth-brand"><span class="logo">J</span><span class="brand-word">JAGA</span></a>
+      <form id="reset-form" novalidate>
+        <p class="eyebrow">Reset password</p>
+        <h1 class="auth-title">Set a new password</h1>
+        <p class="s14 muted mt8 lh">Choose a new password for your JAGA account. Other signed-in sessions will be signed out.</p>
+        <label class="lbl" for="pw1">New password</label><input class="field lg" id="pw1" type="password" autocomplete="new-password" placeholder="At least 8 characters, letters and numbers">
+        <label class="lbl" for="pw2">Confirm password</label><input class="field lg" id="pw2" type="password" autocomplete="new-password">
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="primary-btn lg full mt20" id="btn" type="submit">Save new password</button>
+      </form>
+      <div id="done" hidden>
+        <p class="eyebrow">All set</p>
+        <h1 class="auth-title">Password updated</h1>
+        <p class="s14 muted mt8">You can now sign in with your new password.</p>
+        <a class="primary-btn lg full mt20" href="/login">Go to sign in</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const token = new URLSearchParams(location.search).get('token') || '';
+  const err = (m) => { $('err').textContent = m; $('err').hidden = !m; };
+  if (!token) err('This page needs the reset link from the server console. Request one from "Forgot password?" on the sign-in page.');
+  $('reset-form').onsubmit = async (e) => {
+    e.preventDefault(); err('');
+    const a = $('pw1').value, b = $('pw2').value;
+    if (a.length < 8 || !/[A-Za-z]/.test(a) || !/\d/.test(a)) return err('Use at least 8 characters with letters and numbers.');
+    if (a !== b) return err('The two passwords do not match.');
+    $('btn').disabled = true;
+    try {
+      const r = await fetch('/api/password/reset', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, password: a }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      $('reset-form').hidden = true; $('done').hidden = false;
+    } catch (x) { err(x.message || 'Could not reset the password.'); }
+    $('btn').disabled = false;
+  };
+})();
+</script>
+</body>
+</html>

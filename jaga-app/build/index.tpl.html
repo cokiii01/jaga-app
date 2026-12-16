@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F2">
+<meta name="description" content="JAGA – Your Health. Connected. Protected. A healthcare companion for takaful participants (INS510 IID prototype).">
+<title>JAGA – Your Health. Connected. Protected.</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jaga-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+%%DEFS%%
+<div id="bg" aria-hidden="true"></div>
+
+<div id="app">
+<nav id="nav" aria-label="Main">
+  <div class="brand"><span class="logo">J</span><div><p class="s14 w6">JAGA</p><p class="s11 muted">Health · Takaful</p></div></div>
+  <a href="#assistant" class="primary-btn full" id="nav-feel" style="margin:0 0 6px"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>I'm not feeling well</a>
+  <div class="nav-links" id="nav-links"></div>
+  <div class="nav-foot">
+    <button class="nav-item" id="theme-btn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg><span id="theme-label">Light theme</span></button>
+    <button class="nav-item" id="open-settings" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Settings</span></button>
+    <button class="nav-item" id="logout" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Sign out</span></button>
+    <a href="#emergency" class="nav-sos"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><span>Emergency 999</span></a>
+  </div>
+</nav>
+<nav id="tabbar" aria-label="Quick"></nav>
+
+<main id="main">
+<header class="topbar">
+  <div class="row gap12 m-brand"><div class="avatar"><span id="top-initials">AA</span></div><div><p class="s11 muted" id="top-greet">Assalamualaikum</p><p class="s14 w6" id="top-name">—</p></div></div>
+  <div class="searchbox top-search" id="gsearch-box">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="gsearch" type="search" placeholder="Search doctors, prescriptions, claims, records…" aria-label="Search JAGA" autocomplete="off">
+    <div class="search-results card" id="gsearch-results" hidden></div>
+  </div>
+  <div class="row gap8">
+    <span class="pill demo-pill" title="All data in this prototype is simulated">Demo mode</span>
+    <button class="icon-btn" id="bell" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="badge" id="bell-badge" hidden>0</span></button>
+  </div>
+  <div class="notif-panel card" id="notif-panel" hidden></div>
+</header>
+
+<!-- ================= HOME ================= -->
+<section class="screen" id="home">
+  <div class="page-head"><div><p class="eyebrow" id="home-date"></p><h1 class="hero-title mt4">Good to see you, <span id="hero-name">—</span>.</h1></div></div>
+  <div class="home-top">
+    <div>
+      <a href="#assistant" class="feel-cta" id="feel-cta">
+        <span class="gicon"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+        <div><p class="s17 w6">I'm not feeling well</p><p class="s13" style="opacity:.75">Get guided to the right care in about a minute.</p></div>
+        <span class="arrow"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <div class="card askbar mt12">
+        <svg class="i muted" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>
+        <input id="home-ask" type="text" placeholder="Or describe it… e.g. fever and headache since yesterday" aria-label="Describe your symptom">
+        <button class="chipbtn" id="home-voice" type="button" aria-label="Speak to JAGA"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="hide-sm">Voice</span></button>
+        <button class="roundbtn" id="home-ask-btn" aria-label="Ask JAGA"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <a href="#membership" class="mcard" id="home-mcard"></a>
+  </div>
+
+  <div class="row between mt24 mb8 wrap gap8"><p class="section-title" style="margin:0">Health overview</p><a href="#wearable" class="pill as-btn" id="wear-status">—</a></div>
+  <div class="metric-grid" id="home-metrics"></div>
+
+  <div class="home-grid">
+    <div class="card"><div class="card-head"><h2>Upcoming</h2><a href="#tele" class="link">Consultations</a></div><div class="list plain" id="home-upcoming"></div></div>
+    <div class="card"><div class="card-head"><h2>Medication</h2><a href="#prevent" class="link">Reminders</a></div><div class="list plain" id="home-meds"></div></div>
+    <div class="card"><div class="card-head"><h2>Your benefits</h2><a href="#membership" class="link">Details</a></div><div class="list plain" id="home-benefits"></div></div>
+  </div>
+  <div class="home-split">
+    <div class="card"><div class="card-head"><h2>Recent consultations</h2><a href="#records" class="link">All records</a></div><div class="list plain" id="home-consults"></div></div>
+    <a href="#tele" class="photo-card" id="home-photo-card">
+      <span class="photo-card-img" id="home-photo"></span>
+      <span class="photo-card-copy"><span class="eyebrow light">Telehealth</span><span class="s20 w6 d-block mt4">See a doctor from home</span><span class="s13 d-block mt4">Send a request, the doctor accepts, then meet on a private video call.</span><span class="ghost-btn sm mt12 photo-card-btn">Find a doctor</span></span>
+    </a>
+  </div>
+  <div class="home-split rev">
+    <div class="card"><div class="card-head"><h2>Recent activity</h2><span class="s11 muted2">This account</span></div><div class="list plain" id="home-recent"></div></div>
+    <div class="card"><div class="card-head"><h2>Insights</h2><span class="s11 muted2">From your JAGA data · not medical advice</span></div><div class="insights" id="home-insights"></div></div>
+  </div>
+  <a href="#emergency" class="card row gap12 mt12" style="border-color:var(--danger-soft)"><span class="gicon g2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg></span><div class="grow"><p class="s14 w6">Emergency access</p><p class="s12 muted">Chest pain, breathing trouble or fainting? Call 999 now. No booking or AI check needed.</p></div><span class="ghost-btn sm">Open</span></a>
+  <div id="home-quick" hidden></div><div id="home-kpis" hidden></div><div id="home-goals" hidden></div><div id="home-activity" hidden></div>
+</section>
+
+<!-- ================= CARE NAVIGATOR (TRIAGE) ================= -->
+<section class="screen" id="assistant">
+  <div class="page-head">
+    <div><p class="eyebrow">Care navigator · guidance, not a diagnosis</p><h1 class="page-title mt4">Let's find the right care</h1></div>
+    <div class="row gap8 wrap">
+      <div class="seg small" id="care-mode"><button data-m="guided" class="on">Guided check</button><button data-m="chat">Chat</button></div>
+      <div class="seg small" id="lang-seg" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="ms">BM</button></div>
+      <button class="pill as-btn" id="ai-engine" type="button">AI: Offline</button>
+      <button class="pill as-btn" id="open-history" type="button">History</button>
+    </div>
+  </div>
+  <div id="guided"></div>
+  <div id="chatmode" hidden>
+    <div class="cols assist-cols">
+      <div class="col">
+        <div class="card chat-col">
+          <div class="chat-head">
+            <span class="gicon g1 sm"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+            <div class="grow"><p class="s14 w6">JAGA AI</p><p class="s11 muted" id="chat-sub">Ready</p></div>
+            <select id="patient" aria-label="Patient" class="select-sm"></select>
+            <button class="pill as-btn" id="open-voice" type="button">Voice</button>
+            <button class="pill as-btn" id="new-chat" type="button">New</button>
+          </div>
+          <div id="chat" class="chat" aria-live="polite"></div>
+          <div class="composer">
+            <input id="msg" type="text" placeholder="Describe your symptoms…" aria-label="Describe your symptoms">
+            <button class="mic" id="mic" aria-label="Speak your symptoms"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            <button class="roundbtn" id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="s11 muted2 mt8 center">JAGA does not diagnose. Danger signs go straight to emergency guidance.</p>
+        </div>
+      </div>
+      <div class="col"><div id="route-panel"></div><p class="s12 muted" id="area-line" hidden>Body area: <span id="area-text"></span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BODY MAP ================= -->
+<section class="screen" id="body">
+  <div class="page-head">
+    <div class="row gap12"><a href="#assistant" class="icon-btn" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <div><p class="eyebrow">Body map</p><h1 class="page-title mt4">Where does it hurt?</h1></div></div>
+    <div class="seg small" id="body-mode"><button data-m="muscle" class="on">Muscle</button><button data-m="xray">Skeleton</button></div>
+  </div>
+  <div class="chips center-chips" id="parts"></div>
+  <div class="holo mt16">
+    <div class="holo-side" id="holo-left"></div>
+    <div class="holo-fig bodywrap"><div class="halo"></div>%%FIG%%</div>
+    <div class="holo-side" id="holo-right"></div>
+  </div>
+  <p class="s11 muted2 center mt8" id="holo-source"></p>
+  <div class="card mt16 row gap16 wrap">
+    <div class="grow"><p class="caps muted">Selected area</p><p class="s20 w6 mt4" id="part-title"></p><p class="s13 muted lh mt4" id="part-hint"></p></div>
+    <a href="#assistant" class="primary-btn" id="part-go">Use in my check</a>
+  </div>
+</section>
+
+<!-- ================= CONSULTATIONS ================= -->
+<section class="screen" id="tele">
+  <div class="page-head"><div><p class="eyebrow">Telehealth · fictional demo doctors</p><h1 class="page-title mt4">Consultations</h1></div>
+    <div class="tabs" id="tele-tabs"><button data-t="doctors" class="on">Find a doctor</button><button data-t="appts">My consultations</button></div></div>
+  <div id="tele-body"></div>
+</section>
+
+<!-- ================= PHARMACY ================= -->
+<section class="screen" id="pharmacy">
+  <div class="page-head"><div><p class="eyebrow">Smart pharmacy · prototype network</p><h1 class="page-title mt4">Prescriptions</h1></div></div>
+  <div id="pharmacy-body"></div>
+</section>
+
+<!-- ================= WEARABLE ================= -->
+<section class="screen" id="wearable">
+  <div class="page-head"><div><p class="eyebrow">Wearable health data</p><h1 class="page-title mt4">Vitals &amp; trends</h1></div>
+    <div class="row gap8 wrap"><button class="ghost-btn sm" id="wear-manual" type="button">Enter readings</button><button class="primary-btn sm" id="wear-demo" type="button">Connect device</button></div></div>
+  <div id="wear-body"></div>
+</section>
+
+<!-- ================= RECORDS ================= -->
+<section class="screen" id="records">
+  <div class="page-head"><div><p class="eyebrow">Personal health record</p><h1 class="page-title mt4">Medical records</h1></div>
+    <button class="ghost-btn sm" id="rec-edit" type="button">Edit health profile</button></div>
+  <div id="records-body"></div>
+</section>
+
+<!-- ================= PREVENT ================= -->
+<section class="screen" id="prevent">
+  <div class="page-head"><div><p class="eyebrow">Wellbeing · manually entered readings</p><h1 class="page-title mt4">Daily wellbeing</h1></div></div>
+  <div id="prevent-body"></div>
+</section>
+
+<!-- ================= MEMBERSHIP ================= -->
+<section class="screen" id="membership">
+  <div class="page-head"><div><p class="eyebrow">Takaful membership · demo plan, not a real contract</p><h1 class="page-title mt4">Membership</h1></div></div>
+  <div id="membership-body"></div>
+</section>
+
+<!-- ================= WALLET ================= -->
+<section class="screen" id="wallet">
+  <div class="page-head"><div><p class="eyebrow">Mudharabah health account · simulated credits</p><h1 class="page-title mt4">Health wallet</h1></div>
+    <div class="row gap8 wrap"><button class="ghost-btn sm" id="wallet-sim" type="button">Simulate transaction</button><button class="primary-btn sm" id="wallet-statement" type="button">Statement</button></div></div>
+  <div id="wallet-body"></div>
+</section>
+
+<!-- ================= CLAIMS ================= -->
+<section class="screen" id="claims">
+  <div class="page-head"><div><p class="eyebrow">Takaful claims · simulated workflow</p><h1 class="page-title mt4">Claims</h1></div>
+    <button class="primary-btn sm" id="claim-new" type="button">New claim</button></div>
+  <div id="claims-body"></div>
+</section>
+
+<!-- ================= FAMILY ================= -->
+<section class="screen" id="family">
+  <div class="page-head"><div><p class="eyebrow">Family circle · ta'awun</p><h1 class="page-title mt4">Family</h1></div>
+    <button class="primary-btn sm" id="family-add" type="button">Add member</button></div>
+  <div id="family-body"></div>
+</section>
+
+<!-- ================= TAKAFUL MODEL ================= -->
+<section class="screen" id="takaful">
+  <div class="page-head"><div><p class="eyebrow">How JAGA fits the takaful model</p><h1 class="page-title mt4">How JAGA works</h1></div></div>
+  <div class="card tk-hero">
+    <div class="tk-flow" aria-label="How the ecosystem connects">
+      <div class="tk-node"><span class="gicon g1">%%I_USERS%%</span><p class="s13 w6">Participants</p><p class="s11 muted">Contribute to the fund, get guided care</p></div><span class="tk-arrow">→</span>
+      <div class="tk-node"><span class="gicon g3">%%I_PULSE%%</span><p class="s13 w6">JAGA</p><p class="s11 muted">Triage, telehealth, pharmacy, records</p></div><span class="tk-arrow">→</span>
+      <div class="tk-node"><span class="gicon g4">%%I_HOSP%%</span><p class="s13 w6">Doctors &amp; pharmacies</p><p class="s11 muted">Right care at the right place</p></div><span class="tk-arrow">→</span>
+      <div class="tk-node"><span class="gicon g1">%%I_SHIELD%%</span><p class="s13 w6">Takaful operator</p><p class="s11 muted">Manages the Tabarru' fund (Wakalah)</p></div>
+    </div>
+  </div>
+  <div class="tk-grid mt12">
+    <div class="card"><span class="gicon g1 sm">%%I_SHIELD%%</span><h2 class="mt12">Tabarru'</h2><p class="s13 muted lh mt8">Participants donate part of their contribution into a shared risk fund (ta'awun). Valid claims are paid from this fund.</p></div>
+    <div class="card"><span class="gicon g3 sm">%%I_FILE%%</span><h2 class="mt12">Wakalah</h2><p class="s13 muted lh mt8">The operator acts as agent (wakil), managing the fund and services for an agreed, disclosed fee (ujrah).</p></div>
+    <div class="card"><span class="gicon g4 sm">%%I_PULSE%%</span><h2 class="mt12">JAGA's role</h2><p class="s13 muted lh mt8">Healthcare navigation and utilisation management technology. JAGA guides care; doctors decide treatment; the operator decides claims.</p></div>
+    <div class="card"><span class="gicon g2 sm">%%I_HEART%%</span><h2 class="mt12">Maqasid al-Shariah</h2><p class="s13 muted lh mt8">Supports Hifz al-Nafs (preserving life) through early guidance and fast emergency access, and Hifz al-Mal by protecting the shared fund from waste.</p></div>
+  </div>
+  <div class="cols mt12">
+    <div class="card"><h2>How JAGA supports the fund</h2><ul class="steps-list s13 lh mt12 muted">
+      <li>Guides minor problems to self-care, online doctors or panel clinics first.</li>
+      <li>Covered telehealth makes the cheaper option also the easiest.</li>
+      <li>Digital prescriptions connect doctors and pharmacies, so medicine is collected without extra visits.</li>
+      <li>Hospital co-pay stays 0% with a JAGA referral – rewarding the right path, not punishing.</li>
+      <li>Operators see utilisation trends to monitor claims and medical expenditure.</li></ul></div>
+    <div class="card"><h2>Safeguards for genuinely sick participants</h2><ul class="steps-list s13 lh mt12 muted">
+      <li>Danger signs skip the AI and go straight to emergency (999).</li>
+      <li>The AI never diagnoses, never prescribes and never blocks a claim.</li>
+      <li>Doctors keep full clinical authority; pharmacists verify every prescription.</li>
+      <li>Wearable data never changes contributions or cover.</li>
+      <li>Participants control what health data is shared.</li></ul></div>
+  </div>
+  <div class="notice mt12">%%I_ALERT%%<p class="s12 lh">University prototype demonstrating takaful concepts. The application is <b>not Shariah-certified</b>. A real product needs Shariah Committee review and Bank Negara Malaysia approval.</p></div>
+</section>
+
+<!-- ================= EMERGENCY ================= -->
+<section class="screen narrow" id="emergency">
+  <div class="center mt8">
+    <div class="sos">999</div>
+    <h1 class="page-title mt20">Emergency</h1>
+    <p class="s14 muted lh mt8">Call 999 or go to the nearest emergency department now. No booking or AI check is needed. Cost is never a reason to wait.</p>
+  </div>
+  <a href="tel:999" class="danger-solid big mt20">Call 999 now</a>
+  <div class="card mt16"><h2>While waiting for help</h2>
+    <ul class="steps-list s13 lh mt8 muted"><li>Stay with the person and keep them still and comfortable.</li><li>If they are not breathing and you are trained, start CPR.</li><li>Do not give food or drink. Unlock the door for responders.</li><li>Keep your phone on and near you.</li></ul></div>
+  <a href="https://www.google.com/maps/search/emergency+department+near+me" target="_blank" rel="noopener" class="card row gap12 mt12"><span class="gicon g1 sm"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div class="grow"><p class="s13 w6">Nearest emergency department</p><p class="s12 muted">Opens Google Maps</p></div></a>
+  <div class="card mt12"><div class="card-head"><h2>Emergency medical summary</h2><button class="ghost-btn sm" id="med-edit" type="button">Edit</button></div><div id="sos-medical"></div></div>
+  <div class="card mt12"><h2 class="mb8">Emergency contacts</h2><div id="sos-contacts"></div></div>
+  <div class="card row gap12 mt12"><span class="gicon g3 sm"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h4"/></svg></span><div class="grow"><p class="s13 w6">Takaful card</p><p class="s12 muted" id="sos-card"></p></div></div>
+</section>
+</main>
+
+<!-- ================= VOICE MODE ================= -->
+<div id="voice" class="voice" hidden>
+  <div class="voice-top">
+    <button class="icon-btn" id="voice-close" aria-label="Close voice mode"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="center"><p class="s15 w6">JAGA Voice</p><p class="s12 muted" id="voice-state">Tap the mic to start</p></div>
+    <button class="pill as-btn" id="voice-lang" aria-label="Switch voice language">EN</button>
+  </div>
+  <div class="voice-orb"><div class="calm-orb" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="orb3d" aria-hidden="true"></canvas></div>
+  <div class="voice-text" id="voice-text"></div>
+  <div class="voice-bottom"><button class="voice-mic" id="voice-mic" aria-label="Start or stop listening"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+  <a href="#assistant" class="ghost-btn voice-result" id="voice-result" hidden>See recommendation</a>
+</div>
+
+<div id="call" class="call" hidden></div>
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card"><div class="row between modal-top"><h2 class="modal-title s16 w6" id="modal-title"></h2><button class="icon-btn sm" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="modal-body"></div></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+</div>
+<script src="js/boot.js"></script>
+</body>
+</html>

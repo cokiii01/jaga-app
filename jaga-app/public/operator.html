@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F2">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jaga-theme')||'light'}catch(e){}</script>
+<title>JAGA – Takaful operator analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- shared SVG gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8BCA8"/><stop offset=".5" stop-color="#405748"/><stop offset="1" stop-color="#D9BBAA"/></linearGradient>
+    <linearGradient id="gRing2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#405748"/><stop offset=".6" stop-color="#405748"/><stop offset="1" stop-color="#C5D7C3"/></linearGradient>
+    <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8BCA8" stop-opacity=".55"/><stop offset="1" stop-color="#405748" stop-opacity=".25"/></linearGradient>
+    <linearGradient id="gSpine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BBAA"/><stop offset="1" stop-color="#B4705E"/></linearGradient>
+    <linearGradient id="gArc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#405748"/><stop offset=".5" stop-color="#405748"/><stop offset="1" stop-color="#D9BBAA"/></linearGradient>
+    <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#405748" stop-opacity=".55"/><stop offset="1" stop-color="#405748" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gAreaPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BBAA" stop-opacity=".5"/><stop offset="1" stop-color="#D9BBAA" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gRobot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0F1EA"/><stop offset="1" stop-color="#A9B0A6"/></linearGradient>
+    <filter id="fOutline" x="-20%" y="-10%" width="140%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/>
+      <feComposite in="d" in2="SourceAlpha" operator="out" result="edge"/>
+      <feFlood flood-color="#A8BCA8"/>
+      <feComposite in2="edge" operator="in" result="line"/>
+      <feGaussianBlur in="line" stdDeviation="3" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="line"/></feMerge>
+    </filter>
+    <filter id="fBone" x="-30%" y="-10%" width="160%" height="120%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="gFlesh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8BCA8"/><stop offset=".55" stop-color="#56705F"/><stop offset="1" stop-color="#405748"/></linearGradient>
+    <linearGradient id="gBone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EADBCF"/><stop offset=".35" stop-color="#C9A68F"/><stop offset="1" stop-color="#B4705E"/></linearGradient>
+    <radialGradient id="gJoint"><stop offset="0" stop-color="#F4E9E2"/><stop offset=".5" stop-color="#C08E74"/><stop offset="1" stop-color="#B4705E" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#405748" stop-opacity="0"/><stop offset=".5" stop-color="#405748" stop-opacity=".9"/><stop offset="1" stop-color="#405748" stop-opacity="0"/></linearGradient>
+    <clipPath id="cBody">
+      <ellipse cx="150" cy="58" rx="34" ry="42"/><rect x="134" y="90" width="32" height="34" rx="10"/>
+      <path d="M96 126 Q150 108 204 126 L214 150 Q206 230 190 300 L198 350 Q150 372 102 350 L110 300 Q94 230 86 150 Z"/>
+      <path d="M96 128 L80 258 L70 380 L60 420 L82 428 L88 382 L100 262 L114 150Z"/>
+      <path d="M204 128 L220 258 L230 380 L240 420 L218 428 L212 382 L200 262 L186 150Z"/>
+      <path d="M104 340 L102 480 L106 604 L94 626 L134 626 L132 604 L140 480 L148 360Z"/>
+      <path d="M196 340 L198 480 L194 604 L206 626 L166 626 L168 604 L160 480 L152 360Z"/>
+    </clipPath>
+    <linearGradient id="gMuscle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BBAA"/><stop offset=".45" stop-color="#A5503F"/><stop offset="1" stop-color="#8A4136"/></linearGradient>
+    <filter id="fMuscle" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="3" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 .3 0 0 0  0 0 .3 0 0  0 0 0 .6 0" result="r"/><feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="pScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="rgba(160,220,255,.10)"/></pattern>
+    <radialGradient id="gPlat"><stop offset="0" stop-color="#405748" stop-opacity=".55"/><stop offset=".6" stop-color="#858B83" stop-opacity=".18"/><stop offset="1" stop-color="#858B83" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#405748" stop-opacity=".35"/><stop offset="1" stop-color="#405748" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gBarA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8BCA8"/><stop offset="1" stop-color="#A8BCA8"/></linearGradient>
+    <linearGradient id="gBarB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BBAA"/><stop offset="1" stop-color="#D9BBAA"/></linearGradient>
+    <linearGradient id="gBarC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#405748"/><stop offset="1" stop-color="#405748"/></linearGradient>
+  </defs>
+</svg>
+<div class="portal">
+  <header class="portal-top">
+    <div class="portal-brand"><span class="logo">J</span><div><p class="s15 w6">JAGA · Takaful operator</p><p class="s12 muted">Healthcare utilisation &amp; Tabarru' fund monitoring</p></div></div>
+    <div class="row gap8 wrap"><span class="pill demo-pill">Simulated data</span><button class="ghost-btn sm" id="theme" type="button">Theme</button><button class="ghost-btn sm" id="csv" type="button">Export CSV</button><button class="ghost-btn sm" id="logout" type="button">Sign out</button></div>
+  </header>
+
+  <div class="notice">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+    <p class="s12 lh">All portfolio figures below are <b>simulated project demonstration data</b> for INS510, not actual industry or company results. JAGA launches in month 13 of the 24-month simulation. The "Live prototype data" panel shows real records from this demo server.</p>
+  </div>
+
+  <div class="card mt16">
+    <div class="filters">
+      <label class="s12 muted" for="f-range">Date range</label>
+      <select class="select-sm" id="f-range"><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12" selected>Last 12 months</option><option value="24">All 24 months</option><option value="custom">Custom…</option></select>
+      <span id="custom-range" hidden><input type="month" class="select-sm" id="f-from" aria-label="From month"> <span class="muted">to</span> <input type="month" class="select-sm" id="f-to" aria-label="To month"></span>
+      <label class="s12 muted" for="f-cat" style="margin-left:8px">Category</label>
+      <div class="seg small" id="f-cat"><button data-c="all" class="on">All</button><button data-c="hospital">Hospital</button><button data-c="clinic">Clinic</button><button data-c="tele">Telehealth</button><button data-c="self">Self-care</button></div>
+    </div>
+    <p class="s11 muted2 mt8" id="range-label"></p>
+  </div>
+
+  <div class="row between wrap gap8 mt16"><div><p class="eyebrow">Portfolio overview</p><h1 class="page-title mt4">Operator dashboard</h1></div></div>
+  <div class="metric-grid mt12" id="kpis"></div>
+
+  <div class="cols mt16">
+    <div class="card"><div class="card-head"><h2 id="trend-title">Monthly trend</h2><div class="legend-inline" id="trend-legend"></div></div><div id="trend"></div><p class="s11 muted2 mt6">Dashed line = JAGA launch.</p></div>
+    <div class="card"><div class="card-head"><h2>Utilisation mix</h2><span class="s11 muted2">Cases in range</span></div><div class="row gap16 wrap" id="mix"></div></div>
+  </div>
+
+  <div class="card mt16"><div class="card-head"><h2>Before JAGA vs After JAGA</h2><span class="s11 muted2">12 months before launch vs 12 months after · per 1,000 members</span></div><div class="ba-grid" id="ba"></div></div>
+
+  <div class="card mt16"><div class="card-head"><h2>Tabarru' fund monitoring</h2><span class="s11 muted2">Simulated · contributions vs claims paid from the risk fund</span></div>
+    <div class="metric-grid" id="fund-kpis"></div><div class="mt12" id="fund-chart"></div>
+    <p class="s11 muted2 mt6">Bars: monthly Tabarru' contributions (after Wakalah fee) vs medical claims paid. Surplus, if any, is shared per the operator's terms – illustrative only.</p></div>
+
+  <div class="cols mt16">
+    <div class="card"><div class="card-head"><h2>Participant engagement</h2><span class="s11 muted2">Simulated · latest month in range</span></div><div class="grid2" id="engage"></div><div class="mt12" id="engage-chart"></div><p class="s11 muted2 mt6">Share of members who used any JAGA feature each month (simulated adoption curve).</p></div>
+    <div class="card"><div class="card-head"><h2>Risk monitoring</h2><span class="s11 muted2">Simulated · for review, never for penalty</span></div><div class="list plain" id="risk"></div><p class="s11 muted2 mt8">Flags prompt a human review of service design or outreach. JAGA never denies a valid claim or reduces anyone's benefits because of a flag.</p></div>
+  </div>
+
+  <div class="card mt16"><div class="card-head"><h2>Provider performance</h2><span class="s11 muted2">Simulated panel network · selected range</span></div><div class="table-wrap" id="providers"></div></div>
+
+  <div class="cols mt16">
+    <div class="card"><div class="card-head"><h2>Average treatment cost by setting</h2><span class="s11 muted2">Illustrative, RM per case</span></div><div class="hbars" id="costs"></div></div>
+    <div class="card"><div class="card-head"><h2>Yearly comparison</h2><div class="legend-inline"><span><i style="background:#A8BCA8"></i>Year 1 (before)</span><span><i style="background:#D9BBAA"></i>Year 2 (with JAGA)</span></div></div><div id="yearly"></div></div>
+  </div>
+
+  <div class="cols mt16">
+    <div class="card"><div class="card-head"><h2>AI healthcare insights</h2><span class="s11 muted2">Rule-based · explained · no medical conclusions</span></div><div class="insights" id="insights"></div></div>
+    <div class="card"><div class="card-head"><h2>Live prototype data</h2><span class="s11 muted2">Real records on this demo server</span></div><div id="live"></div></div>
+  </div>
+  <p class="s11 muted2 mt16 center">JAGA never denies legitimate claims or delays emergencies. Modelled savings come from guiding minor cases to the right setting, not from refusing care, and are not evidence of actual savings.</p>
+</div>
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true"><div class="modal-card"><div class="row between modal-top"><h2 class="modal-title s17 w6"></h2><button class="icon-btn sm" data-close aria-label="Close">×</button></div><div class="modal-body"></div></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="js/ui.js"></script>
+<script src="js/operator.js"></script>
+</body>
+</html>

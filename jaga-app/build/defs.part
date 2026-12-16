@@ -1,0 +1,46 @@
+<!-- shared SVG gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8BCA8"/><stop offset=".5" stop-color="#405748"/><stop offset="1" stop-color="#D9BBAA"/></linearGradient>
+    <linearGradient id="gRing2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#405748"/><stop offset=".6" stop-color="#405748"/><stop offset="1" stop-color="#C5D7C3"/></linearGradient>
+    <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8BCA8" stop-opacity=".55"/><stop offset="1" stop-color="#405748" stop-opacity=".25"/></linearGradient>
+    <linearGradient id="gSpine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BBAA"/><stop offset="1" stop-color="#B4705E"/></linearGradient>
+    <linearGradient id="gArc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#405748"/><stop offset=".5" stop-color="#405748"/><stop offset="1" stop-color="#D9BBAA"/></linearGradient>
+    <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#405748" stop-opacity=".55"/><stop offset="1" stop-color="#405748" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gAreaPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BBAA" stop-opacity=".5"/><stop offset="1" stop-color="#D9BBAA" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gRobot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0F1EA"/><stop offset="1" stop-color="#A9B0A6"/></linearGradient>
+    <filter id="fOutline" x="-20%" y="-10%" width="140%" height="120%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/>
+      <feComposite in="d" in2="SourceAlpha" operator="out" result="edge"/>
+      <feFlood flood-color="#A8BCA8"/>
+      <feComposite in2="edge" operator="in" result="line"/>
+      <feGaussianBlur in="line" stdDeviation="3" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="line"/></feMerge>
+    </filter>
+    <filter id="fBone" x="-30%" y="-10%" width="160%" height="120%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="gFlesh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8BCA8"/><stop offset=".55" stop-color="#56705F"/><stop offset="1" stop-color="#405748"/></linearGradient>
+    <linearGradient id="gBone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EADBCF"/><stop offset=".35" stop-color="#C9A68F"/><stop offset="1" stop-color="#B4705E"/></linearGradient>
+    <radialGradient id="gJoint"><stop offset="0" stop-color="#F4E9E2"/><stop offset=".5" stop-color="#C08E74"/><stop offset="1" stop-color="#B4705E" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#405748" stop-opacity="0"/><stop offset=".5" stop-color="#405748" stop-opacity=".9"/><stop offset="1" stop-color="#405748" stop-opacity="0"/></linearGradient>
+    <clipPath id="cBody">
+      <ellipse cx="150" cy="58" rx="34" ry="42"/><rect x="134" y="90" width="32" height="34" rx="10"/>
+      <path d="M96 126 Q150 108 204 126 L214 150 Q206 230 190 300 L198 350 Q150 372 102 350 L110 300 Q94 230 86 150 Z"/>
+      <path d="M96 128 L80 258 L70 380 L60 420 L82 428 L88 382 L100 262 L114 150Z"/>
+      <path d="M204 128 L220 258 L230 380 L240 420 L218 428 L212 382 L200 262 L186 150Z"/>
+      <path d="M104 340 L102 480 L106 604 L94 626 L134 626 L132 604 L140 480 L148 360Z"/>
+      <path d="M196 340 L198 480 L194 604 L206 626 L166 626 L168 604 L160 480 L152 360Z"/>
+    </clipPath>
+    <linearGradient id="gMuscle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BBAA"/><stop offset=".45" stop-color="#A5503F"/><stop offset="1" stop-color="#8A4136"/></linearGradient>
+    <filter id="fMuscle" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="3" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 .3 0 0 0  0 0 .3 0 0  0 0 0 .6 0" result="r"/><feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="pScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="rgba(160,220,255,.10)"/></pattern>
+    <radialGradient id="gPlat"><stop offset="0" stop-color="#405748" stop-opacity=".55"/><stop offset=".6" stop-color="#858B83" stop-opacity=".18"/><stop offset="1" stop-color="#858B83" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#405748" stop-opacity=".35"/><stop offset="1" stop-color="#405748" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gBarA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8BCA8"/><stop offset="1" stop-color="#A8BCA8"/></linearGradient>
+    <linearGradient id="gBarB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BBAA"/><stop offset="1" stop-color="#D9BBAA"/></linearGradient>
+    <linearGradient id="gBarC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#405748"/><stop offset="1" stop-color="#405748"/></linearGradient>
+  </defs>
+</svg>

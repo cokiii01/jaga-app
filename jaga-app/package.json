@@ -1,0 +1,8 @@
+{
+  "name": "jaga-takaful-health",
+  "version": "3.1.0",
+  "description": "JAGA – Intelligent Takaful Healthcare Ecosystem (INS510 IID prototype). Zero dependencies.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "reset": "node -e \"require('fs').rmSync('data',{recursive:true,force:true});console.log('Demo database reset')\"" },
+  "engines": { "node": ">=18" }
+}

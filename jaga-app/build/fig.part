@@ -1,0 +1,151 @@
+<svg class="bodysvg" viewBox="0 0 300 680" role="img" aria-label="Hologram body with pain area">
+  <g id="figMuscle">
+    <!-- beam + platform -->
+    <path d="M60 650 L240 650 L196 120 L104 120Z" fill="url(#gBeam)" opacity=".5"/>
+    <ellipse cx="150" cy="648" rx="120" ry="22" fill="url(#gPlat)"/>
+    <ellipse class="plat-ring" cx="150" cy="648" rx="96" ry="16" fill="none" stroke="#405748" stroke-width="2" opacity=".9"/>
+    <ellipse class="plat-ring r2" cx="150" cy="648" rx="118" ry="21" fill="none" stroke="#A8BCA8" stroke-width="1" stroke-dasharray="6 6" opacity=".6"/>
+    <!-- translucent flesh with glowing outline -->
+  <g filter="url(#fOutline)">
+    <g opacity=".34" fill="url(#gFlesh)" stroke="url(#gFlesh)" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="150" cy="58" rx="34" ry="42" stroke="none"/>
+      <rect x="134" y="90" width="32" height="34" rx="10" stroke="none"/>
+      <path d="M96 126 Q150 108 204 126 L214 150 Q206 230 190 300 L198 350 Q150 372 102 350 L110 300 Q94 230 86 150 Z" stroke="none"/>
+      <path d="M104 136 L84 258 L74 382" fill="none" stroke-width="26"/>
+      <path d="M196 136 L216 258 L226 382" fill="none" stroke-width="26"/>
+      <ellipse cx="70" cy="408" rx="13" ry="25" stroke="none"/>
+      <ellipse cx="230" cy="408" rx="13" ry="25" stroke="none"/>
+      <path d="M126 346 L121 480 L119 604" fill="none" stroke-width="40"/>
+      <path d="M174 346 L179 480 L181 604" fill="none" stroke-width="40"/>
+      <ellipse cx="114" cy="620" rx="20" ry="10" stroke="none"/>
+      <ellipse cx="186" cy="620" rx="20" ry="10" stroke="none"/>
+    </g>
+  </g>
+    <!-- face hint -->
+    <g fill="none" stroke="#C5D7C3" stroke-width="1" opacity=".55"><path d="M138 52 Q142 49 146 52M154 52 Q158 49 162 52M150 58 L148 70 L152 70M142 80 Q150 84 158 80"/></g>
+    <!-- muscles -->
+    <g filter="url(#fMuscle)" fill="url(#gMuscle)" stroke="#F0C2B6" stroke-width=".6" stroke-opacity=".6">
+      <g id="mLeft">
+  <!-- trapezius + neck -->
+  <path d="M136 96 C138 108 140 116 146 126 L141 128 C134 118 131 108 131 98Z"/>
+  <path d="M134 108 Q118 118 100 125 L108 131 Q126 126 142 120Z"/>
+  <!-- deltoid -->
+  <path d="M100 124 C84 128 79 152 83 176 C92 166 101 152 111 141 C109 133 106 127 100 124Z"/>
+  <!-- pectoral -->
+  <path d="M148 133 C130 129 113 133 107 145 C104 160 110 178 126 185 C138 188 146 181 148 172Z"/>
+  <!-- serratus / obliques -->
+  <path d="M108 186 C105 214 109 248 118 278 L132 282 C128 252 127 216 131 191Z"/>
+  <!-- abs -->
+  <rect x="135.5" y="191" width="13" height="19" rx="5"/>
+  <rect x="135.5" y="213" width="13" height="19" rx="5"/>
+  <rect x="135.5" y="235" width="13" height="19" rx="5"/>
+  <path d="M135.5 258 L148.5 258 L148.5 300 C142 296 137 284 135.5 270Z"/>
+  <!-- inguinal V -->
+  <path d="M122 290 Q136 316 149 330 L149 322 Q138 308 129 287Z"/>
+  <!-- biceps + triceps -->
+  <path d="M96 152 C86 174 84 214 88 248 C94 250 100 246 102 240 C106 210 108 178 108 158Z"/>
+  <path d="M84 176 C80 200 80 228 84 250 L88 248 C85 220 86 196 90 170Z" opacity=".75"/>
+  <!-- forearm -->
+  <path d="M86 262 C79 290 75 340 73 376 L80 378 C86 340 92 296 95 266Z"/>
+  <path d="M93 266 C91 300 85 340 81 378 L86 378 C92 338 98 300 99 268Z" opacity=".75"/>
+  <!-- quads -->
+  <path d="M106 352 C100 400 101 440 111 472 L121 474 C117 430 117 390 121 356Z"/>
+  <path d="M124 356 C120 400 120 440 124 472 L134 468 C138 430 140 392 142 362Z"/>
+  <path d="M134 438 C129 454 129 470 133 478 C142 476 146 464 144 448Z"/>
+  <path d="M110 350 Q130 400 142 452 L139 454 Q126 404 106 356Z" opacity=".7"/>
+  <!-- shin + calf -->
+  <path d="M114 496 C110 530 111 570 114 600 L121 600 C121 566 121 530 123 498Z"/>
+  <path d="M105 496 C99 520 100 552 108 574 C112 552 112 520 110 498Z" opacity=".8"/>
+</g>
+
+      <use href="#mLeft" transform="matrix(-1 0 0 1 300 0)"/>
+    </g>
+    <!-- muscle fibre lines -->
+    <g fill="none" stroke="#F7E3DC" stroke-width=".6" opacity=".35">
+      <path d="M146 140 L112 150M146 150 L110 160M146 160 L112 172M146 170 L118 180M154 140 L188 150M154 150 L190 160M154 160 L188 172M154 170 L182 180"/>
+      <path d="M112 196 L126 206M111 214 L127 224M112 232 L128 242M188 196 L174 206M189 214 L173 224M188 232 L172 242"/>
+      <path d="M110 370 L114 460M128 366 L128 462M190 370 L186 460M172 366 L172 462M92 170 L92 240M208 170 L208 240"/>
+    </g>
+    <!-- hologram scanlines -->
+    <rect x="60" y="10" width="180" height="630" fill="url(#pScan)" clip-path="url(#cBody)"/>
+  </g>
+  <g id="figXray" class="fig-x">
+    <ellipse cx="150" cy="648" rx="120" ry="22" fill="url(#gPlat)"/>
+    <ellipse class="plat-ring" cx="150" cy="648" rx="96" ry="16" fill="none" stroke="#405748" stroke-width="2" opacity=".9"/>
+    
+
+  <!-- translucent flesh with glowing outline -->
+  <g filter="url(#fOutline)">
+    <g opacity=".34" fill="url(#gFlesh)" stroke="url(#gFlesh)" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="150" cy="58" rx="34" ry="42" stroke="none"/>
+      <rect x="134" y="90" width="32" height="34" rx="10" stroke="none"/>
+      <path d="M96 126 Q150 108 204 126 L214 150 Q206 230 190 300 L198 350 Q150 372 102 350 L110 300 Q94 230 86 150 Z" stroke="none"/>
+      <path d="M104 136 L84 258 L74 382" fill="none" stroke-width="26"/>
+      <path d="M196 136 L216 258 L226 382" fill="none" stroke-width="26"/>
+      <ellipse cx="70" cy="408" rx="13" ry="25" stroke="none"/>
+      <ellipse cx="230" cy="408" rx="13" ry="25" stroke="none"/>
+      <path d="M126 346 L121 480 L119 604" fill="none" stroke-width="40"/>
+      <path d="M174 346 L179 480 L181 604" fill="none" stroke-width="40"/>
+      <ellipse cx="114" cy="620" rx="20" ry="10" stroke="none"/>
+      <ellipse cx="186" cy="620" rx="20" ry="10" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- glowing skeleton -->
+  <g class="skeleton" filter="url(#fBone)" fill="none" stroke="url(#gBone)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- skull -->
+    <path d="M124 56 C124 28 176 28 176 56 C176 72 170 80 166 86 L134 86 C130 80 124 72 124 56Z" stroke-width="3"/>
+    <ellipse cx="139" cy="58" rx="7" ry="6" fill="#343A36" stroke-width="2"/>
+    <ellipse cx="161" cy="58" rx="7" ry="6" fill="#343A36" stroke-width="2"/>
+    <path d="M136 88 Q150 100 164 88" stroke-width="3"/>
+    <!-- spine -->
+    <g fill="url(#gBone)" stroke="none">
+      <rect x="145" y="100" width="10" height="7" rx="2.5"/><rect x="145" y="110" width="10" height="7" rx="2.5"/><rect x="145" y="120" width="10" height="7" rx="2.5"/>
+      <rect x="144" y="132" width="12" height="9" rx="3"/><rect x="144" y="145" width="12" height="9" rx="3"/><rect x="144" y="158" width="12" height="9" rx="3"/><rect x="144" y="171" width="12" height="9" rx="3"/>
+      <rect x="144" y="184" width="12" height="9" rx="3"/><rect x="144" y="197" width="12" height="9" rx="3"/><rect x="144" y="210" width="12" height="9" rx="3"/><rect x="144" y="223" width="12" height="9" rx="3"/>
+      <rect x="143" y="237" width="14" height="11" rx="3"/><rect x="143" y="252" width="14" height="11" rx="3"/><rect x="143" y="267" width="14" height="11" rx="3"/><rect x="143" y="282" width="14" height="11" rx="3"/><rect x="143" y="297" width="14" height="11" rx="3"/>
+    </g>
+    <!-- clavicles + sternum -->
+    <path d="M146 126 Q126 122 106 132" stroke-width="3.5"/><path d="M154 126 Q174 122 194 132" stroke-width="3.5"/>
+    <path d="M150 132 L150 200" stroke-width="5"/>
+    <!-- ribs -->
+    <g stroke-width="2.6">
+      <path d="M144 140 C128 136 112 142 110 156"/><path d="M156 140 C172 136 188 142 190 156"/>
+      <path d="M144 152 C126 148 106 156 104 172"/><path d="M156 152 C174 148 194 156 196 172"/>
+      <path d="M144 165 C124 161 104 170 102 188"/><path d="M156 165 C176 161 196 170 198 188"/>
+      <path d="M144 178 C124 175 104 185 103 204"/><path d="M156 178 C176 175 196 185 197 204"/>
+      <path d="M144 191 C126 189 108 199 107 218"/><path d="M156 191 C174 189 192 199 193 218"/>
+      <path d="M144 204 C128 203 114 212 113 228"/><path d="M156 204 C172 203 186 212 187 228"/>
+      <path d="M144 217 C132 217 122 224 122 236"/><path d="M156 217 C168 217 178 224 178 236"/>
+    </g>
+    <!-- pelvis -->
+    <path d="M150 312 C136 306 116 306 110 322 C106 336 118 352 134 356 L142 340 C146 334 154 334 158 340 L166 356 C182 352 194 336 190 322 C184 306 164 306 150 312Z" stroke-width="3.5"/>
+    <circle cx="128" cy="344" r="5" stroke-width="2"/><circle cx="172" cy="344" r="5" stroke-width="2"/>
+    <!-- arms -->
+    <path d="M106 136 L86 256" stroke-width="6"/><path d="M194 136 L214 256" stroke-width="6"/>
+    <path d="M84 262 L72 380" stroke-width="3.5"/><path d="M90 262 L78 380" stroke-width="3"/>
+    <path d="M216 262 L228 380" stroke-width="3.5"/><path d="M210 262 L222 380" stroke-width="3"/>
+    <g stroke-width="2"><path d="M70 388 L64 420M74 388 L70 426M78 388 L76 428M82 388 L84 422"/><path d="M230 388 L236 420M226 388 L230 426M222 388 L224 428M218 388 L216 422"/></g>
+    <!-- legs -->
+    <path d="M130 352 L122 474" stroke-width="7.5"/><path d="M170 352 L178 474" stroke-width="7.5"/>
+    <path d="M120 490 L118 598" stroke-width="5"/><path d="M127 490 L126 596" stroke-width="2.5"/>
+    <path d="M180 490 L182 598" stroke-width="5"/><path d="M173 490 L174 596" stroke-width="2.5"/>
+    <g stroke-width="2.2"><path d="M110 610 L100 624M116 610 L110 628M122 610 L120 630M127 610 L130 628"/><path d="M190 610 L200 624M184 610 L190 628M178 610 L180 630M173 610 L170 628"/></g>
+  </g>
+  <!-- joints -->
+  <g class="joints">
+    <circle cx="106" cy="134" r="10" fill="url(#gJoint)"/><circle cx="194" cy="134" r="10" fill="url(#gJoint)"/>
+    <circle cx="86" cy="259" r="9" fill="url(#gJoint)"/><circle cx="214" cy="259" r="9" fill="url(#gJoint)"/>
+    <circle cx="124" cy="482" r="11" fill="url(#gJoint)"/><circle cx="176" cy="482" r="11" fill="url(#gJoint)"/>
+    <circle cx="150" cy="300" r="10" fill="url(#gJoint)"/>
+  </g>
+  </g>
+  <!-- scanning line -->
+  <g clip-path="url(#cBody)"><rect class="scan" x="40" y="-40" width="220" height="40" fill="url(#gScan)"/></g>
+  
+  <!-- pain hotspots -->
+  <g class="hot" data-part="Head"><circle class="pulse" cx="150" cy="58" r="26" fill="rgba(180,112,94,.4)"/><circle cx="150" cy="58" r="8" fill="#B4705E"/></g>
+  <g class="hot" data-part="Chest"><circle class="pulse" cx="150" cy="160" r="28" fill="rgba(180,112,94,.4)"/><circle cx="150" cy="160" r="8" fill="#B4705E"/></g>
+  <g class="hot" data-part="Stomach"><circle class="pulse" cx="150" cy="240" r="28" fill="rgba(180,112,94,.4)"/><circle cx="150" cy="240" r="9" fill="#B4705E"/></g>
+  <g class="hot" data-part="Leg"><circle class="pulse" cx="124" cy="482" r="22" fill="rgba(180,112,94,.4)"/><circle cx="124" cy="482" r="7" fill="#B4705E"/></g>
+</svg>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F2">
+<title>JAGA – Pharmacy portal</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jaga-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="portal">
+  <header class="portal-top">
+    <div class="portal-brand"><span class="logo">J</span><div><p class="s15 w6">JAGA · Pharmacy</p><p class="s12 muted" id="ph-meta">Loading…</p></div></div>
+    <div class="row gap8 wrap"><span class="pill demo-pill">Fictional prototype pharmacy</span><button class="ghost-btn sm" id="theme" type="button">Theme</button><button class="ghost-btn sm" id="logout" type="button">Sign out</button></div>
+  </header>
+  <section class="ph-hero">
+    <div class="ph-hero-copy"><p class="eyebrow">Dispensing counter</p><h1 class="page-title mt4" id="ph-name">Pharmacy</h1><p class="s13 muted mt8 lh" style="max-width:460px">Scan a patient's JAGA prescription QR, check the doctor's signature, prepare the medicine and update the pickup status. The patient sees each update in their app.</p></div>
+    <div class="ph-hero-photo" id="ph-photo"></div>
+  </section>
+  <div class="row between wrap gap12 mt20"><div></div>
+    <div class="tabs" id="tabs"><button data-t="scan" class="on">Scan &amp; verify</button><button data-t="queue">Pickup queue</button><button data-t="stock">Stock</button><button data-t="history">Dispensed</button></div></div>
+  <div class="metric-grid mt16" id="stats"></div>
+  <div id="body" class="mt16"></div>
+  <p class="s11 muted2 mt20">Prototype pharmacy account. Prescriptions are signed by JAGA doctors; there is no connection to a real pharmacy network or dispensing system.</p>
+</div>
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card"><div class="row between modal-top"><h2 class="modal-title s16 w6" id="modal-title"></h2><button class="icon-btn sm" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="modal-body"></div></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="js/ui.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script>document.getElementById('ph-photo').innerHTML = photo('pharmacistDesk', { w: 700, eager: true });</script>
+<script src="js/pharmacy.js"></script>
+</body>
+</html>

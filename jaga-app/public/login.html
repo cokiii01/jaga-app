@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F2">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jaga-theme')||'light'}catch(e){}</script>
+<title>JAGA – Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+<main class="auth">
+  <aside class="auth-visual" id="auth-visual">
+    <div class="auth-visual-top">
+      <a href="/" class="row gap10 auth-brand"><span class="logo">J</span><span class="brand-word">JAGA</span></a>
+    </div>
+    <div class="auth-quote">
+      <p class="serif auth-quote-t">“The right care, at the right level, shared fairly.”</p>
+      <p class="s13 mt12 auth-quote-s">Takaful healthcare companion · INS510 university prototype</p>
+    </div>
+  </aside>
+
+  <section class="auth-panel">
+    <div class="auth-inner">
+      <a href="/" class="row gap10 auth-brand mobile-only"><span class="logo">J</span><span class="brand-word">JAGA</span></a>
+
+      <!-- sign in -->
+      <form id="login-form" novalidate>
+        <p class="eyebrow">Welcome back</p>
+        <h1 class="auth-title">Sign in to JAGA</h1>
+        <p class="s14 muted mt8 lh">One sign-in for participants, doctors, pharmacies and the takaful operator. We open the right workspace for your account.</p>
+        <label class="lbl" for="email">Email</label>
+        <input class="field lg" id="email" name="email" type="text" inputmode="email" autocomplete="username" placeholder="you@example.com">
+        <div class="row between"><label class="lbl" for="password">Password</label><button type="button" class="link s12" id="to-forgot">Forgot password?</button></div>
+        <div class="pw-wrap"><input class="field lg" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="pw-eye" id="pw-eye" aria-label="Show password"></button></div>
+        <label class="check mt12"><input type="checkbox" id="remember" checked> <span class="s13">Remember me on this device</span></label>
+        <p class="err" id="login-err" role="alert" hidden></p>
+        <button class="primary-btn lg full mt20" id="login-btn" type="submit">Sign in</button>
+        <p class="s13 muted center mt16">New participant? <button type="button" class="link s13" id="to-register">Create an account</button></p>
+
+        <div class="demo-panel mt24">
+          <div class="row between"><p class="s12 w6">Demo accounts</p><span class="pill">Fictional</span></div>
+          <p class="s12 muted mt4 lh">For the IID presentation. Each one signs in through the same secure login above.</p>
+          <div class="demo-grid mt12" id="demo-list"></div>
+        </div>
+      </form>
+
+      <!-- register -->
+      <form id="register-form" novalidate hidden>
+        <p class="eyebrow">New participant</p>
+        <h1 class="auth-title">Create your account</h1>
+        <p class="s14 muted mt8 lh">Self sign-up creates a takaful participant account. Doctor, pharmacy and operator accounts are issued by JAGA.</p>
+        <label class="lbl" for="r-name">Full name</label><input class="field lg" id="r-name" autocomplete="name" placeholder="Nur Aisyah binti Ahmad">
+        <label class="lbl" for="r-email">Email</label><input class="field lg" id="r-email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label class="lbl" for="r-pw">Password</label><input class="field lg" id="r-pw" type="password" autocomplete="new-password" placeholder="At least 8 characters, letters and numbers">
+        <div class="pw-meter mt8" id="pw-meter"><i></i><i></i><i></i></div>
+        <p class="s12 muted mt4" id="pw-hint">Use at least 8 characters with letters and numbers.</p>
+        <p class="err" id="reg-err" role="alert" hidden></p>
+        <button class="primary-btn lg full mt20" type="submit" id="reg-btn">Create account</button>
+        <p class="s13 muted center mt16">Already registered? <button type="button" class="link s13 back-login">Sign in</button></p>
+      </form>
+
+      <!-- forgot -->
+      <form id="forgot-form" novalidate hidden>
+        <p class="eyebrow">Reset password</p>
+        <h1 class="auth-title">Forgot your password?</h1>
+        <p class="s14 muted mt8 lh">Enter your account email. This prototype has no email service, so the reset link is printed in the server console where <code>node server.js</code> is running.</p>
+        <label class="lbl" for="f-email">Email</label><input class="field lg" id="f-email" type="email" autocomplete="email" placeholder="you@example.com">
+        <p class="err" id="forgot-err" role="alert" hidden></p>
+        <div class="notice ok mt16 s13 lh" id="forgot-ok" hidden></div>
+        <button class="primary-btn lg full mt20" type="submit" id="forgot-btn">Create reset link</button>
+        <p class="s13 muted center mt16"><button type="button" class="link s13 back-login">Back to sign in</button></p>
+      </form>
+
+      <p class="s11 muted2 mt32 lh">University prototype for INS510 (Introduction to Takaful). All people, accounts and figures are fictional or simulated. JAGA is not a licensed medical provider and has not been certified by any Shariah authority. In an emergency, call 999.</p>
+    </div>
+  </section>
+</main>
+<script src="js/ui.js"></script>
+<script>
+(() => {
+  document.getElementById('auth-visual').insertAdjacentHTML('afterbegin', photo('consult', { w: 1100, cls: 'auth-photo', eager: true }));
+  document.getElementById('pw-eye').innerHTML = ic('eye');
+  const DEMO = [
+    { email: 'aiman@jaga.my', pw: 'demo1234', name: 'Aiman Azri', role: 'Participant', icon: 'user' },
+    { email: 'nurul.huda@jagahealth.my', pw: 'doctor123', name: 'Dr. Nurul Huda Ismail', role: 'Doctor · GP', photo: 'doc1' },
+    { email: 'arjun.menon@jagahealth.my', pw: 'doctor123', name: 'Dr. Arjun Menon', role: 'Doctor · GP', photo: 'doc2' },
+    { email: 'serimutiara@jagahealth.my', pw: 'pharmacy123', name: 'Farmasi Seri Mutiara', role: 'Pharmacy', photo: 'pharmacist' },
+    { email: 'operations@jagahealth.my', pw: 'operator123', name: 'JAGA Takaful Operations', role: 'Operator', icon: 'chart' }
+  ];
+  const show = (id) => ['login-form', 'register-form', 'forgot-form'].forEach((f) => { $(f).hidden = f !== id; });
+  const err = (id, msg) => { $(id).textContent = msg; $(id).hidden = !msg; };
+  $('demo-list').innerHTML = DEMO.map((d, i) => `<button type="button" class="demo-acc" data-i="${i}">${d.photo ? photo(d.photo, { w: 96, cls: 'avatar-ph sm' }) : `<span class="demo-ic">${ic(d.icon)}</span>`}<span class="grow"><span class="s13 w6 d-block">${esc(d.name)}</span><span class="s11 muted d-block">${esc(d.role)} · ${esc(d.email)}</span></span>${ic('next', 'muted2')}</button>`).join('');
+  $('demo-list').onclick = (e) => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    const d = DEMO[+b.dataset.i];
+    $('email').value = d.email; $('password').value = d.pw; $('remember').checked = false;
+    signIn();
+  };
+  $('pw-eye').onclick = () => { const p = $('password'); const show = p.type === 'password'; p.type = show ? 'text' : 'password'; $('pw-eye').innerHTML = ic(show ? 'eye-off' : 'eye'); $('pw-eye').setAttribute('aria-label', show ? 'Hide password' : 'Show password'); };
+  $('to-register').onclick = () => { show('register-form'); $('r-name').focus(); };
+  $('to-forgot').onclick = () => { show('forgot-form'); $('f-email').value = $('email').value.includes('@') ? $('email').value : ''; $('f-email').focus(); };
+  document.querySelectorAll('.back-login').forEach((b) => { b.onclick = () => show('login-form'); });
+
+  async function post(url, body) {
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+    return d;
+  }
+  const netMsg = (x) => (x.message === 'Failed to fetch' ? 'Cannot reach the JAGA server. Start it with "node server.js".' : x.message);
+
+  async function signIn() {
+    const email = $('email').value.trim(), password = $('password').value;
+    err('login-err', '');
+    if (!email) { $('email').classList.add('invalid'); return err('login-err', 'Enter your email.'); }
+    if (!password) { $('password').classList.add('invalid'); return err('login-err', 'Enter your password.'); }
+    $('login-btn').disabled = true; $('login-btn').textContent = 'Signing in…';
+    try {
+      const d = await post('/api/login', { email, password, remember: $('remember').checked });
+      $('login-btn').textContent = 'Opening your workspace…';
+      location.href = d.home; return;
+    } catch (x) { err('login-err', netMsg(x)); }
+    $('login-btn').disabled = false; $('login-btn').textContent = 'Sign in';
+  }
+  $('login-form').onsubmit = (e) => { e.preventDefault(); signIn(); };
+  ['email', 'password'].forEach((id) => $(id).addEventListener('input', () => $(id).classList.remove('invalid')));
+
+  const strength = (pw) => (pw.length >= 8 ? 1 : 0) + (/[A-Za-z]/.test(pw) && /\d/.test(pw) ? 1 : 0) + (pw.length >= 12 || /[^A-Za-z0-9]/.test(pw) ? 1 : 0);
+  $('r-pw').addEventListener('input', () => { const s = strength($('r-pw').value); $('pw-meter').dataset.s = s; });
+  $('register-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const name = $('r-name').value.trim(), email = $('r-email').value.trim(), password = $('r-pw').value;
+    err('reg-err', '');
+    if (name.length < 2) return err('reg-err', 'Enter your full name.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err('reg-err', 'Enter a valid email.');
+    if (password.length < 8 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) return err('reg-err', 'Use at least 8 characters with letters and numbers.');
+    $('reg-btn').disabled = true; $('reg-btn').textContent = 'Creating account…';
+    try { const d = await post('/api/register', { name, email, password }); location.href = d.home; return; } catch (x) { err('reg-err', netMsg(x)); }
+    $('reg-btn').disabled = false; $('reg-btn').textContent = 'Create account';
+  };
+  $('forgot-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const email = $('f-email').value.trim();
+    err('forgot-err', ''); $('forgot-ok').hidden = true;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err('forgot-err', 'Enter a valid email.');
+    $('forgot-btn').disabled = true;
+    try { const d = await post('/api/password/forgot', { email }); $('forgot-ok').textContent = d.message; $('forgot-ok').hidden = false; } catch (x) { err('forgot-err', netMsg(x)); }
+    $('forgot-btn').disabled = false;
+  };
+  if (location.protocol === 'file:') err('login-err', 'Open JAGA through the server: run "node server.js" and go to http://localhost:3000');
+  if (location.hash === '#register') show('register-form');
+})();
+</script>
+</body>
+</html>

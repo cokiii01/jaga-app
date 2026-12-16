@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F2">
+<meta name="description" content="JAGA – a takaful healthcare companion prototype that guides participants to the right level of care. INS510 university project.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jaga-theme')||'light'}catch(e){}</script>
+<title>JAGA – Takaful healthcare companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lp">
+<header class="lp-nav">
+  <div class="lp-wrap row between">
+    <a href="/" class="row gap10 auth-brand"><span class="logo">J</span><span class="brand-word">JAGA</span></a>
+    <nav class="lp-links" aria-label="Sections">
+      <a href="#how">How it works</a><a href="#doctors">Doctors</a><a href="#takaful">Takaful</a><a href="#pharmacy">Pharmacy</a>
+    </nav>
+    <div class="row gap8"><a class="ghost-btn sm" href="/login" id="nav-signin">Sign in</a><a class="primary-btn sm hide-sm" href="/login#register">Create account</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="lp-hero lp-wrap">
+    <div class="lp-hero-copy">
+      <p class="eyebrow">Takaful healthcare companion · Prototype</p>
+      <h1 class="lp-h1">Care at the right level, <span class="serif">shared fairly.</span></h1>
+      <p class="lp-lead">JAGA helps takaful participants decide where to go when they feel unwell, see a doctor by real video call, and collect medicine with a signed digital prescription — so the shared Tabarru' fund is used for the care people actually need.</p>
+      <div class="row gap10 wrap mt24"><a class="primary-btn lg" href="/login#register">Create an account</a><a class="ghost-btn lg-ghost" href="/login">Sign in</a></div>
+      <div class="lp-facts">
+        <div><p class="lp-fact-n">4</p><p class="s12 muted">connected workspaces: participant, doctor, pharmacy, operator</p></div>
+        <div><p class="lp-fact-n">1</p><p class="s12 muted">login — your role comes from your account</p></div>
+        <div><p class="lp-fact-n">999</p><p class="s12 muted">emergency signs always go straight to emergency care</p></div>
+      </div>
+    </div>
+    <div class="lp-hero-media">
+      <div class="lp-photo-tall" id="hero-photo"></div>
+      <div class="lp-float">
+        <p class="s11 muted caps">Example flow</p>
+        <p class="s13 w6 mt4">Request sent → doctor accepts → video call</p>
+        <p class="s12 muted mt4">Doctors review each request before a consultation starts.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="lp-band"><div class="lp-wrap lp-band-in">
+    <span>University prototype · INS510 Introduction to Takaful</span><span>All people and figures are fictional or simulated</span><span>Not certified by any Shariah authority</span><span>Not a licensed medical provider</span>
+  </div></div>
+
+  <section class="lp-sec lp-wrap lp-split" id="how">
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2 class="lp-h2">From “I don't feel well” to the right care, in one calm flow.</h2>
+      <ol class="lp-steps">
+        <li><span class="lp-step-n">01</span><div><p class="s16 w6">Check symptoms with guidance</p><p class="s14 muted lh mt4">A short guided check, or a chat with the assistant. It suggests a level of care — self-care, video consult, clinic or hospital — and never gives a diagnosis.</p></div></li>
+        <li><span class="lp-step-n">02</span><div><p class="s16 w6">Request a doctor</p><p class="s14 muted lh mt4">Pick a doctor by specialty and language. The doctor reviews your request and accepts or declines it.</p></div></li>
+        <li><span class="lp-step-n">03</span><div><p class="s16 w6">Meet on a real video call</p><p class="s14 muted lh mt4">Peer-to-peer WebRTC video and audio in the browser, with mute, camera and end-call controls.</p></div></li>
+        <li><span class="lp-step-n">04</span><div><p class="s16 w6">Collect medicine with a signed QR</p><p class="s14 muted lh mt4">The doctor issues a digital prescription. The pharmacy scans and verifies it, then updates your pickup status.</p></div></li>
+      </ol>
+    </div>
+    <div class="lp-photo-stack">
+      <div class="lp-photo" id="how-photo-1"></div>
+      <div class="lp-photo small" id="how-photo-2"></div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-alt" id="doctors">
+    <div class="lp-wrap">
+      <div class="row between wrap gap12 lp-head">
+        <div><p class="eyebrow">Doctors</p><h2 class="lp-h2">A small, fictional panel for the demo.</h2></div>
+        <p class="s13 muted lp-head-note">Names are invented. Fees and ratings are simulated for the prototype. Photos are royalty-free stock images of models, not the doctors named.</p>
+      </div>
+      <div class="lp-docs" id="lp-docs"><p class="s13 muted">Loading the doctor panel…</p></div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-wrap lp-split rev" id="takaful">
+    <div class="lp-photo tall" id="takaful-photo"></div>
+    <div>
+      <p class="eyebrow">The takaful idea behind JAGA</p>
+      <h2 class="lp-h2">A shared fund works best when <span class="serif">everyone</span> uses it wisely.</h2>
+      <p class="s15 muted lh mt16">In family takaful, participants donate (tabarru') into a common fund that helps whichever member falls ill. Every unnecessary hospital visit draws on money that belongs to the whole group. JAGA tries to keep the fund healthy without ever blocking care someone genuinely needs.</p>
+      <dl class="lp-terms">
+        <div><dt>Tabarru'</dt><dd>Contributions given as a donation to the participants' risk fund, used to pay members' eligible medical costs.</dd></div>
+        <div><dt>Ta'awun</dt><dd>Mutual help. Members agree to support one another, which is why using the right level of care matters.</dd></div>
+        <div><dt>Wakalah</dt><dd>The operator manages the fund as an agent for a disclosed fee. JAGA shows fund use openly in the operator view.</dd></div>
+      </dl>
+      <p class="s12 muted2 mt16 lh">These descriptions summarise common takaful concepts for a student project. They are not a fatwa, a product disclosure, or a promise of coverage.</p>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-alt" id="pharmacy">
+    <div class="lp-wrap lp-split">
+      <div>
+        <p class="eyebrow">Pharmacy</p>
+        <h2 class="lp-h2">Prescriptions that can be checked, not just trusted.</h2>
+        <p class="s15 muted lh mt16">Each prescription carries a QR code signed on the server. A participating pharmacy scans it, the signature is checked, and the pickup status flows back to the participant's app: received, preparing, ready, collected.</p>
+        <ul class="lp-checks">
+          <li><i class="ci" data-ic="check"></i>Signed QR, verified on the server — a copied or edited code fails</li>
+          <li><i class="ci" data-ic="check"></i>Medicine details and pickup status visible to the participant</li>
+          <li><i class="ci" data-ic="check"></i>Fulfilment history for the pharmacy</li>
+        </ul>
+        <p class="s12 muted2 mt16">Pharmacies in the demo are fictional. JAGA is not connected to a real pharmacy network.</p>
+      </div>
+      <div class="lp-photo-pair">
+        <div class="lp-photo tall" id="pharm-photo-1"></div>
+        <div class="lp-photo tall offset" id="pharm-photo-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-wrap">
+    <div class="lp-safety">
+      <div class="lp-safety-ic" id="safety-ic"></div>
+      <div>
+        <h2 class="lp-h2 sm">Safety comes before saving money.</h2>
+        <p class="s15 muted lh mt8">Chest pain, trouble breathing, signs of stroke, heavy bleeding or loss of consciousness skip every booking and AI step: JAGA shows emergency guidance and the 999 number straight away. The assistant does not diagnose or prescribe; licensed doctors make every clinical decision.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-wrap"><div class="lp-cta">
+    <div class="lp-cta-photo" id="cta-photo"></div>
+    <div class="lp-cta-copy">
+      <h2 class="lp-h2">Try the full flow.</h2>
+      <p class="s15 lh mt8">Sign in with a demo participant, request a doctor, then open the doctor account in another browser to accept the call.</p>
+      <div class="row gap10 wrap mt20"><a class="primary-btn lg" href="/login">Open the demo</a></div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="lp-foot">
+  <div class="lp-wrap">
+    <div class="row between wrap gap16">
+      <div class="row gap10"><span class="logo">J</span><div><p class="s14 w6">JAGA</p><p class="s12 muted">INS510 IID project · university prototype</p></div></div>
+      <div class="row gap16 s13"><a href="/login">Sign in</a><a href="#credits" id="credits-toggle">Photo credits</a><button class="link s13" type="button" id="theme-btn">Dark mode</button></div>
+    </div>
+    <div id="credits" class="lp-credits" hidden>
+      <p class="s12 w6">Photography</p>
+      <p class="s12 muted mt4 lh">All photos are royalty-free images from Pexels (Pexels licence) and Unsplash (Unsplash licence), loaded from their image CDNs. The people shown are models and are not the fictional doctors, pharmacists or participants named in JAGA.</p>
+      <ul class="mt8" id="credit-list"></ul>
+      <p class="s12 w6 mt12">Icons</p><p class="s12 muted mt4">Lucide (ISC licence).</p>
+    </div>
+    <p class="s11 muted2 mt16 lh">© 2026 JAGA student project. Not a real insurer, takaful operator or healthcare provider. No real money, coverage or medical service is offered. Not certified by any Shariah authority.</p>
+  </div>
+</footer>
+
+<script src="js/ui.js"></script>
+<script>
+(() => {
+  const put = (id, key, w, eager) => { const el = $(id); if (el) el.innerHTML = photo(key, { w, eager }); };
+  put('hero-photo', 'telehealth', 900, true);
+  put('how-photo-1', 'clinic', 800); put('how-photo-2', 'records', 520);
+  put('takaful-photo', 'family', 900);
+  put('pharm-photo-1', 'pharmacist', 520); put('pharm-photo-2', 'pharmacistDesk', 520);
+  put('cta-photo', 'home', 900);
+  $('safety-ic').innerHTML = ic('siren');
+  qsa('[data-ic]').forEach((el) => { el.innerHTML = ic(el.dataset.ic); });
+
+  fetch('/api/public/doctors').then((r) => r.json()).then(({ doctors }) => {
+    $('lp-docs').innerHTML = doctors.map((d) => `
+      <article class="lp-doc">
+        <div class="lp-doc-photo">${photo(d.photo, { w: 480, alt: 'Stock photo used for the fictional ' + d.name })}</div>
+        <div class="lp-doc-body">
+          <p class="s15 w6 head">${esc(d.name)}</p>
+          <p class="s13 muted">${esc(d.spec)} · ${d.years} yrs</p>
+          <p class="s12 muted mt8 lh">${esc(d.bio)}</p>
+          <div class="row between mt12"><span class="s12 muted">${esc(d.langs)}</span><span class="s12 num">${ic('star', 'star-ic')} ${d.rating.toFixed(1)} · RM${d.fee}</span></div>
+        </div>
+      </article>`).join('') + '<p class="s11 muted2 lp-docs-note">Ratings and fees are simulated.</p>';
+  }).catch(() => { $('lp-docs').innerHTML = '<div class="empty-state"><p class="s14 w6">The doctor panel could not load</p><p class="s13 muted mt4">Start the JAGA server with "node server.js" and refresh.</p></div>'; });
+
+  $('credit-list').innerHTML = photoCreditList().map((c) => `<li class="s12 muted"><a href="${c.url}" target="_blank" rel="noopener">${esc(c.alt)}</a> — ${c.site}</li>`).join('');
+  $('credits-toggle').onclick = (e) => { e.preventDefault(); $('credits').hidden = !$('credits').hidden; if (!$('credits').hidden) $('credits').scrollIntoView({ behavior: 'smooth' }); };
+  const setT = () => { $('theme-btn').textContent = Theme.get() === 'dark' ? 'Light mode' : 'Dark mode'; };
+  $('theme-btn').onclick = () => { Theme.toggle(); setT(); }; setT();
+  fetch('/api/session').then((r) => r.json()).then((d) => { if (d && d.user) { const a = $('nav-signin'); a.textContent = 'Open my workspace'; a.href = d.home; } }).catch(() => {});
+})();
+</script>
+</body>
+</html>
